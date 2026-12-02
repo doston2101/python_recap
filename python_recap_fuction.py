@@ -16,14 +16,6 @@ mahsulotlar = {
 
 
 # hisobla_tushum(narx, son) funksiyasini yarating.
-
-# Talablar:
-# 1. Har bir mahsulot tushumini hisoblang.
-# 2. Umumiy tushumni hisoblang.
-# 3. O‘rtacha mahsulot tushumini hisoblang.
-# 4. Natijalarni yangi dictionary ichida saqlang.
-
-# 1 hisobla_tushum(narx, son) funksiyasini yarating.
 # Talablar:
 # 1. Har bir mahsulot tushumini hisoblang.
 # 2. Umumiy tushumni hisoblang.
