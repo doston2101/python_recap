@@ -184,3 +184,62 @@ for i, j in result:
 print(f"\nUmumiy foyda: {umumiy_foyda:,.0f}")
 print(f"Shartga mos tushumlar soni: {soni}")
 
+marketplaces = {
+    "Uzum": {
+        "Laptop": 45_000_000,
+        "Phone": 32_000_000,
+        "Tablet": 18_000_000,
+        "Monitor": 25_000_000
+    },
+
+    "Olcha": {
+        "Laptop": 28_000_000,
+        "Phone": 35_000_000,
+        "Tablet": 22_000_000,
+        "Monitor": 19_000_000
+    },
+
+    "Asaxiy": {
+        "Laptop": 55_000_000,
+        "Phone": 48_000_000,
+        "Tablet": 39_000_000,
+        "Monitor": 31_000_000
+    }
+}
+
+# Vazifalar:
+# 1. mahsulot_savdolari() nomli generator yarating.
+# 2. Har bir marketplace ichidagi mahsulotlarni oling.
+# 3. yield from orqali mahsulotlarni uzating.
+# 4. Faqat savdosi 30 million so‘mdan yuqori mahsulotlarni chiqaring.
+# 5. Har bir natijada marketplace nomi, mahsulot nomi va savdo summasi ko‘rinsin.
+
+
+def mahsulot_savdolari_01(marketplaces) :
+  for i , j in marketplaces.items():
+    for n, m in j.items() :
+      if m > 30000000 :
+        yield  i, n, m 
+
+
+result = mahsulot_savdolari_01(marketplaces)
+
+for i, n, m in result:
+    print(f"{i} | {n} | {m:,} so'm")
+print('------------'+'2 usul '+'--------------')
+
+# 2 usul yeild from bilan 
+def mahsulot_savdolari_02(marketplaces) :
+  for i , j in marketplaces.items():
+    result =( (i, n, m)
+             for n ,m in j.items()
+             if m > 30000000)
+    yield from  result
+
+
+result_02 = mahsulot_savdolari_02(marketplaces)
+for i, n, m in result_02:
+    print(f"{i} | {n} | {m:,} so'm")
+
+
+
