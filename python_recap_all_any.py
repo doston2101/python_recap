@@ -123,7 +123,36 @@ def topshriq_04(marketplaces):
     return finish_result_04
 
 
+
 result_04 = topshriq_04(marketplaces)
 for i ,j in result_04.items():
   print(i, j)
+
+# 2 usul : qisqa lambda va all,any 
+def topshriq_04(marketplaces):
+    shartlar = {
+        'Barcha mahsulotlarning tushumi 30 milliondan yuqorimi':
+            lambda ms: all(m['narx'] * m['son'] > 30000000 for m in ms),
+        'Kamida bitta mahsulotning tushumi 100 milliondan yuqorimi':
+            lambda ms: any(m['narx'] * m['son'] > 100000000 for m in ms),
+        'Barcha mahsulotlarning sotilgan soni 10 tadan ko‘pmi':
+            lambda ms: all(m['son'] > 10 for m in ms),
+        'Kamida bitta mahsulotning narxi 8 million yoki undan yuqorimi':
+            lambda ms: any(m['narx'] >= 8000000 for m in ms),
+        'Marketplace umumiy tushumi 300 milliondan yuqorimi':
+            lambda ms: sum(m['narx'] * m['son'] for m in ms) > 300000000,
+    }
+
+    return {
+        savol: {nom: shart(mahsulotlar.values())
+                for nom, mahsulotlar in marketplaces.items()}
+        for savol, shart in shartlar.items()
+    }
+
+
+result_04 = topshriq_04(marketplaces)
+for savol, javoblar in result_04.items():
+    print(f"\n{savol}?")
+    for nom, javob in javoblar.items():
+        print(f"{nom}: {'xa' if javob else 'yuq'}")
 
