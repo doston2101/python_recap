@@ -102,7 +102,7 @@ def topshriq_04(marketplaces):
     def topshriq_narx_tekshrish(marketplaces) :
        result_narx = {}
        for i, j in marketplaces.items():
-           narx = any(k['narx'] > 8000000 for k in j.values())
+           narx = any(k['narx'] >= 8000000 for k in j.values())
            result_narx[i] = narx
        return result_narx
 
